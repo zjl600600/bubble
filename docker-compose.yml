@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: jian2006
+      MYSQL_DATABASE: bubble
+    ports:
+      - "3306:3306"
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  bubble:
+    build: .
+    ports:
+      - "9000:9000"
+    depends_on:
+      - mysql
+      - redis
+    restart: always
